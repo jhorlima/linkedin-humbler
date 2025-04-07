@@ -29,7 +29,15 @@ export const ProfileForm = ({
 
   const onDrop = useCallback((acceptedFiles: File[]) => {
     const file = acceptedFiles[0];
+    
+    // Add file size validation - 5MB limit
+    const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB in bytes
+    
     if (file && file.type === "application/pdf") {
+      if (file.size > MAX_FILE_SIZE) {
+        setError("O arquivo é muito grande. O tamanho máximo permitido é 5MB.");
+        return;
+      }
       setPdfFile(file);
       setError(null);
     } else {
