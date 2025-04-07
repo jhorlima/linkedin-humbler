@@ -4,6 +4,7 @@ LinkedIn Humbler is a web application that analyzes LinkedIn profiles with a hum
 
 ![image](https://github.com/user-attachments/assets/84c5271a-3546-45f1-9e20-08860fd4d33d)
 
+Demo: https://humilhador-de-linkedin.vercel.app/
 
 ## Features
 
