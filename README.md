@@ -22,9 +22,9 @@ LinkedIn Humbler is a web application that analyzes LinkedIn profiles with a hum
 First, set up your environment variables in a `.env.local` file:
 
 ```env
-NEXT_PUBLIC_OPENROUTER_API_KEY=your_openrouter_api_key
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+OPENROUTER_API_KEY=your_openrouter_api_key
+SUPABASE_URL=your_supabase_url
+SUPABASE_ANON_KEY=your_supabase_anon_key
 NEXT_PUBLIC_SITE_URL=your_site_url
 ```
 

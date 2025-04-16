@@ -3,7 +3,7 @@ import OpenAI from "openai";
 // Initialize OpenRouter client
 const openai = new OpenAI({
   baseURL: "https://openrouter.ai/api/v1",
-  apiKey: process.env.NEXT_PUBLIC_OPENROUTER_API_KEY || "",
+  apiKey: process.env.OPENROUTER_API_KEY || "",
   defaultHeaders: {
     "HTTP-Referer": process.env.NEXT_PUBLIC_SITE_URL,
     "X-Title": "LinkedIn Humbler",
@@ -13,7 +13,7 @@ const openai = new OpenAI({
 export async function analyzeLinkedInProfile(markdownContent: string) {
   try {
     const completion = await openai.chat.completions.create({
-      model: "openrouter/quasar-alpha",
+      model: "meta-llama/llama-4-scout:free",
       messages: [
         {
           role: "system",
