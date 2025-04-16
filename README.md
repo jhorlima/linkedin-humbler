@@ -2,6 +2,10 @@
 
 LinkedIn Humbler is a web application that analyzes LinkedIn profiles with a humorous and sarcastic tone, highlighting the exaggerated corporate language and self-promotion typical of these profiles.
 
+![image](https://github.com/user-attachments/assets/84c5271a-3546-45f1-9e20-08860fd4d33d)
+
+Demo: https://humilhador-de-linkedin.vercel.app/
+
 ## Features
 
 - Upload LinkedIn profile PDFs for analysis
