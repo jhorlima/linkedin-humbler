@@ -13,7 +13,7 @@ const openai = new OpenAI({
 export async function analyzeLinkedInProfile(markdownContent: string) {
   try {
     const completion = await openai.chat.completions.create({
-      model: "meta-llama/llama-4-scout:free",
+      model: process.env.OPENROUTER_MODEL_NAME as string,
       messages: [
         {
           role: "system",
