@@ -27,8 +27,9 @@ First, set up your environment variables in a `.env.local` file:
 
 ```env
 OPENROUTER_API_KEY=your_openrouter_api_key
+OPENROUTER_MODEL_NAME=your_openrouter_model_name
 SUPABASE_URL=your_supabase_url
-SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_KEY=your_supabase_service_key
 NEXT_PUBLIC_SITE_URL=your_site_url
 ```
 

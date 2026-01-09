@@ -41,7 +41,9 @@ Provide your response in the following JSON format (ALL text must be in ${langua
   "highlights": [
     {
       "title": "Highlight title (keep the original title, but you can add an ironic touch)",
-      "description": "Sarcastic and humorous description that 'translates' corporate jargon into reality. Be mercilessly funny, use absurd comparisons and exaggerate the ridiculousness of corporate phrases. EVERYTHING IN ${language}."
+      "description": "Sarcastic and humorous description that 'translates' corporate jargon into reality. Be mercilessly funny, use absurd comparisons and exaggerate the ridiculousness of corporate phrases. EVERYTHING IN ${language}.",
+      "emoji": "A single emoji that best represents the sarcastic tone of this highlight (e.g., 😂, 🤔, 🙄, 🧐, 😏, 🤦‍♂️, 💅, 🤡, 👀, 🤨, or any other appropriate emoji)",
+      "sarcasticPhrase": "A short sarcastic phrase in ${language} that introduces or comments on this highlight (e.g., '* Corporate translation for...', '* In normal language this means...', '* What really happened was...', etc.). Be creative and funny!"
     }
   ],
   "conclusion": "A sarcastic and humorous conclusion that summarizes the profile. Make jokes about LinkedIn's exaggerated self-promotion culture and suggest a 'LinkedIn detox therapy'. EVERYTHING IN ${language}."
