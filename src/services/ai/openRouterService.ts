@@ -10,7 +10,10 @@ const openai = new OpenAI({
   },
 });
 
-export async function analyzeLinkedInProfile(markdownContent: string) {
+export async function analyzeLinkedInProfile(
+  markdownContent: string,
+  language: string = "pt-BR"
+) {
   try {
     const completion = await openai.chat.completions.create({
       model: process.env.OPENROUTER_MODEL_NAME as string,
@@ -18,40 +21,42 @@ export async function analyzeLinkedInProfile(markdownContent: string) {
         {
           role: "system",
           content:
-            "You are a humorous and sarcastic LinkedIn profile analyzer. Your task is to create an extremely funny and sarcastic analysis of LinkedIn profiles, highlighting the exaggerated corporate language and self-promotion typical of these profiles.",
+            "You are a humorous and sarcastic LinkedIn profile analyzer. Your task is to create an extremely funny and sarcastic analysis of LinkedIn profiles, highlighting the exaggerated corporate language and self-promotion typical of these profiles. Always respond in the language specified by the user.",
         },
         {
           role: "user",
           content: [
             {
               type: "text",
-              text: `Analise este perfil do LinkedIn (fornecido em markdown) e crie uma análise EXTREMAMENTE bem-humorada e sarcástica:
+              text: `CRITICAL: You MUST respond entirely in ${language} language. All text, jokes, analysis, and JSON content must be in ${language}.
+
+Analyze this LinkedIn profile (provided in markdown) and create an EXTREMELY humorous and sarcastic analysis:
   
 ${markdownContent}
   
-Forneça sua resposta no seguinte formato JSON:
+Provide your response in the following JSON format (ALL text must be in ${language}):
 {
-  "name": "Nome da pessoa",
-  "introduction": "Uma introdução curta, sarcástica e bem-humorada sobre o perfil. Seja irônico sobre as conquistas exageradas e use metáforas absurdas.",
+  "name": "Person's name",
+  "introduction": "A short, sarcastic and humorous introduction about the profile. Be ironic about exaggerated achievements and use absurd metaphors. EVERYTHING IN ${language}.",
   "highlights": [
     {
-      "title": "Título do destaque (mantenha o título original, mas pode adicionar um toque irônico)",
-      "description": "Descrição sarcástica e bem-humorada que 'traduza' o jargão corporativo para a realidade. Seja impiedosamente engraçado, use comparações absurdas e exagere o ridículo das frases corporativas."
+      "title": "Highlight title (keep the original title, but you can add an ironic touch)",
+      "description": "Sarcastic and humorous description that 'translates' corporate jargon into reality. Be mercilessly funny, use absurd comparisons and exaggerate the ridiculousness of corporate phrases. EVERYTHING IN ${language}."
     }
   ],
-  "conclusion": "Uma conclusão sarcástica e bem-humorada que resuma o perfil. Faça piadas sobre a cultura LinkedIn de auto-promoção exagerada e sugira uma 'terapia de desintoxicação de LinkedIn'."
+  "conclusion": "A sarcastic and humorous conclusion that summarizes the profile. Make jokes about LinkedIn's exaggerated self-promotion culture and suggest a 'LinkedIn detox therapy'. EVERYTHING IN ${language}."
 }
   
-Certifique-se de que a análise seja respeitosa, mas com um FORTE toque de humor e sarcasmo que "humilhe" as conquistas exageradas típicas do LinkedIn. Use metáforas engraçadas, comparações absurdas e traduções irônicas do "corporatês" para a linguagem comum. Seja criativo, ácido e divertido!
+Remember: THE ENTIRE response must be in ${language}. Make sure the analysis is respectful, but with a STRONG touch of humor and sarcasm that "humbles" the typical exaggerated LinkedIn achievements. Use funny metaphors, absurd comparisons and ironic translations from "corporate speak" to common language. Be creative, sharp and fun!
   
-Exemplos de tom:
-- "Especialista em Excel" → "Sabe usar CTRL+C e CTRL+V e acha que é um hacker da NASA"
-- "Líder visionário" → "Manda e-mails às 23h de domingo e acha que isso é liderança inspiradora digna de um TED Talk"
-- "Profissional apaixonado" → "Pessoa que aceita fazer hora extra sem receber e ainda posta #gratidão"
-- "Experiência em gestão de equipes" → "Já mandou um estagiário buscar café e se sentiu como o lobo de Wall Street"
-- "Mindset de crescimento" → "Leu metade de um livro de autoajuda e agora se acha um guru espiritual corporativo"
+Tone examples (adapted for ${language}):
+- "Excel specialist" → "Knows how to use CTRL+C and CTRL+V and thinks they're a NASA hacker"
+- "Visionary leader" → "Sends emails at 11pm on Sunday and thinks that's inspiring leadership worthy of a TED Talk"
+- "Passionate professional" → "Person who accepts overtime without pay and still posts #gratitude"
+- "Team management experience" → "Once sent an intern to get coffee and felt like the Wolf of Wall Street"
+- "Growth mindset" → "Read half a self-help book and now thinks they're a corporate spiritual guru"
   
-Seja engraçado, ácido, mas mantenha um tom que ridicularize o comportamento e não a pessoa. Evite ofensas pessoais, mas seja implacável com o 'corporatês' e a auto-promoção exagerada.`,
+Be funny, sharp, but maintain a tone that ridicules the behavior and not the person. Avoid personal offenses, but be relentless with 'corporate speak' and exaggerated self-promotion. Remember: EVERYTHING must be in ${language}!`,
             },
           ],
         },

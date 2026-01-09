@@ -133,8 +133,21 @@ export default async function handler(
       });
     }
 
+    // Extract Accept-Language header and parse the primary language
+    const acceptLanguage = req.headers["accept-language"] || "pt-BR";
+    // Parse Accept-Language header (e.g., "en-US,en;q=0.9,pt-BR;q=0.8" -> "en-US")
+    // Takes the first language preference and removes quality values
+    const primaryLanguage = acceptLanguage
+      .split(",")[0]
+      .split(";")[0]
+      .trim()
+      .toLowerCase();
+
     // Analyze the LinkedIn profile with Gemini
-    const profileData = await analyzeLinkedInProfile(markdownContent);
+    const profileData = await analyzeLinkedInProfile(
+      markdownContent,
+      primaryLanguage
+    );
 
     // Store the analysis in Supabase bucket
     let bucketPath = `${uid}.json`;
